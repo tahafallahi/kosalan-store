@@ -1,6 +1,6 @@
 "use client";
 
-import ContentPadding from "@/components/layout/content-padding/content-padding";
+import DoubleContentPadding from "@/components/layout/double-content-padding/double-content-padding-thick";
 import CartDetailes from "@/components/layout/mobile-nav/components/cart-detailes";
 import ProductsStripColumn from "@/components/product/strip-colmn/product-strip-column";
 import { Card } from "@/components/ui/card";
@@ -16,7 +16,7 @@ export default function Cart() {
     ) ?? [];
 
   return (
-    <ContentPadding>
+    <DoubleContentPadding>
       {optmisticCart === undefined ? (
         "در حال بارگذاری..."
       ) : optmisticCart?.items?.length ? (
@@ -27,6 +27,6 @@ export default function Cart() {
       <Card className="px-4 opacity-0 md:opacity-100">
         <CartDetailes />
       </Card>
-    </ContentPadding>
+    </DoubleContentPadding>
   );
 }

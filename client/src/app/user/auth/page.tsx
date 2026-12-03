@@ -1,6 +1,5 @@
 "use client";
 
-import ContentPadding from "@/components/layout/content-padding/content-padding";
 import TextSection from "@/components/layout/text-section/text-section";
 import { Button } from "@/components/ui/button";
 import { FieldGroup, FieldLabel } from "@/components/ui/field";
@@ -12,6 +11,8 @@ import {
 } from "@/components/ui/input-otp";
 import { authenticate, verifyOtp } from "@/lib/data/customer";
 import { useState } from "react";
+import DoubleContentPadding from "@/components/layout/double-content-padding/double-content-padding-thick";
+import { Card } from "@/components/ui/card";
 
 export default function Auth() {
   const [submited, setSubmited] = useState(false);
@@ -19,14 +20,17 @@ export default function Auth() {
 
   if (!submited) {
     return (
-      <ContentPadding>
-        <TextSection title="ورود یا ثبت نام در کوسالان">
+      <DoubleContentPadding>
+        <Card className="p-4 lg:p-8">
+          <h3 className="text-xl font-bold text-center">
+            ورود یا ثبت نام در کوسالان
+          </h3>
           <form
             action={authenticate}
             onSubmit={() => setSubmited(true)}
-            className="flex flex-col gap-5"
+            className="flex flex-col gap-4 pt-4"
           >
-            <FieldGroup className="gap-2">
+            <FieldGroup className="gap-4">
               <FieldLabel htmlFor="phone" className="">
                 شماره موبایل
               </FieldLabel>
@@ -43,14 +47,17 @@ export default function Auth() {
               ورود
             </Button>
           </form>
-        </TextSection>
-      </ContentPadding>
+        </Card>
+      </DoubleContentPadding>
     );
   } else {
     return (
-      <ContentPadding>
-        <TextSection title="کد تایید را وارد کنید">
-          <form action={verifyOtp} className="flex flex-col gap-5">
+      <DoubleContentPadding>
+        <Card className="p-4 lg:p-8">
+          <h3 className="text-xl font-bold text-center">
+            ورود یا ثبت نام در کوسالان
+          </h3>
+          <form action={verifyOtp} className="flex flex-col gap-5 pt-4">
             <input type="hidden" name="phone" value={phone} />
             <FieldGroup className="gap-2">
               <FieldLabel htmlFor="otp">کد تایید برای شما ارسال شد.</FieldLabel>
@@ -73,8 +80,8 @@ export default function Auth() {
               ورود
             </Button>
           </form>
-        </TextSection>
-      </ContentPadding>
+        </Card>
+      </DoubleContentPadding>
     );
   }
 }

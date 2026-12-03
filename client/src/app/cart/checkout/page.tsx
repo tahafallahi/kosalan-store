@@ -1,7 +1,7 @@
 "use client";
 
 import { CustomerInformation } from "@/components/customer/information/customer-information";
-import ContentPadding from "@/components/layout/content-padding/content-padding";
+import DoubleContentPadding from "@/components/layout/double-content-padding/double-content-padding-thick";
 import CheckoutDetails from "@/components/layout/mobile-nav/components/checkout-details";
 import TextSection from "@/components/layout/text-section/text-section";
 import ProductList from "@/components/product/list/product-list";
@@ -23,7 +23,7 @@ export default function Checkout() {
     ) ?? [];
 
   return (
-    <ContentPadding>
+    <DoubleContentPadding>
       {optimisticCart?.items ? (
         <>
           <ProductList cartItems={items} />
@@ -51,6 +51,6 @@ export default function Checkout() {
       ) : (
         <p>کالایی در سبد خرید شما نیست.</p>
       )}
-    </ContentPadding>
+    </DoubleContentPadding>
   );
 }

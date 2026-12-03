@@ -2,7 +2,7 @@ import { cacheLife } from "next/cache";
 import { sdk } from "../medusa";
 import { getRegionId } from "./region";
 
-const regionId = await getRegionId()
+const regionId = await getRegionId();
 
 export async function listProdcuts(categoryId?: string) {
   "use cache";
@@ -43,3 +43,15 @@ export async function retriveProductById(id: string) {
   return products[0];
 }
 
+export async function searchProdcuts(q: string) {
+  "use cache";
+  cacheLife("minutes");
+
+  const { products } = await sdk.store.product.list({
+    q,
+    region_id: regionId,
+    fields: "*variants.calculated_price, +metadata",
+  });
+
+  return products;
+}

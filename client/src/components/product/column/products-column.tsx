@@ -11,7 +11,7 @@ export default async function ProductsColumn({products}: Props) {
 
   return (
     <section>
-      <ProductsSort />
+      {/* <ProductsSort /> */}
       <Grid>
         {products.map((p) => (
           <ProductCard product={p} key={p.id} />

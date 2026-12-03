@@ -1,15 +1,15 @@
 "use client";
 
-import { Button } from "@/components/ui/button";
-import { MagnifyingGlassIcon, ShoppingCartIcon } from "@phosphor-icons/react";
+import { ShoppingCartIcon } from "@phosphor-icons/react";
 import { cn } from "cn";
 import Image from "next/image";
-import { Suspense, useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 import HeaderMenu from "./components/header-menu";
 import Link from "next/link";
 import HeaderLink from "./components/header-link";
 import CartCounter from "../mobile-nav/components/cart-counter";
 import HeaderProfileLink from "./components/header-profile-link";
+import SearchBar from "../search-bar/search-bar";
 
 const HEADER_COLLAPSE_POINT = 80;
 
@@ -59,24 +59,16 @@ export default function Header() {
             : "hidden",
         )}
       >
-        <HeaderLink text="محصولات" link="/"></HeaderLink>
-        <HeaderLink text="دسته بندی" link="/categories"></HeaderLink>
+        <div className="hidden md:flex gap-5">
+          <HeaderLink text="محصولات" link="/"></HeaderLink>
+          <HeaderLink text="دسته بندی" link="/categories"></HeaderLink>
+        </div>
         <HeaderLink text="بلاگ" link="/blog"></HeaderLink>
         <HeaderLink text="درباره ما" link="/about-us"></HeaderLink>
         <HeaderLink text="تماس با ما" link="/contact"></HeaderLink>
       </nav>
 
-      <div
-        className={cn(
-          "flex flex-1 justify-center md:mx-4",
-          menuIsOpen && "hidden xl:flex",
-        )}
-      >
-        <Button className="flex-1 relative mx-4 bg-background rounded-full border-primary text-muted-foreground hover:bg-background xl:max-w-100  ">
-          <MagnifyingGlassIcon className="absolute right-3" />
-          جستجو
-        </Button>
-      </div>
+      {!menuIsOpen && <SearchBar/> }
 
       <nav className="flex  items-center gap-7 xl:gap-12">
         <HeaderProfileLink />

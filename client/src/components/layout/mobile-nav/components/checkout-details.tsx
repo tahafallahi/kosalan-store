@@ -20,7 +20,7 @@ export default function CheckoutDetails() {
           مبلغ پرداختی
         </p>
         <p className="text-primary font-bold text-base">
-          {formatNumber(Number(optimisticCart?.total))} تومان
+          {formatNumber(Number(optimisticCart?.total ?? 0))} تومان
         </p>
       </div>
     </div>

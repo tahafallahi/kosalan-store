@@ -19,7 +19,7 @@ export default function HeaderMenu({
       <Button
         onClick={() => setMenuIsOpen((value) => !value)}
         variant="ghost"
-        className={cn("p-0 border-none size-10", className)}
+        className={cn("p-0 border-none size-8", className)}
       >
         {menuIsOpen ? (
           <MagnifyingGlassIcon className="size-full" />

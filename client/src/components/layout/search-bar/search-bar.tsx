@@ -13,14 +13,14 @@ export default function SearchBar() {
 
   return (
     <form
-      className="justify-center mx-6"
+      className="flex-1 justify-center mx-3 md:ml-16 md:mr-10"
       onSubmit={(e) => {
         e.preventDefault();
         const formData = new FormData(e.currentTarget)
         router.push(`/search?q=${formData.get("query")}`);
       }}
     >
-      <InputGroup className="mx-4 bg-background rounded-full border-primary text-muted-foreground hover:bg-background xl:max-w-100 ">
+      <InputGroup className="px-1 mx-4 bg-background rounded-full border-primary text-muted-foreground hover:bg-background xl:max-w-100 ">
         <InputGroupInput placeholder="جستجو" name="query"></InputGroupInput>
         <InputGroupAddon align="inline-end">
           <MagnifyingGlassIcon className="right-3" />

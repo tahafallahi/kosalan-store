@@ -35,7 +35,7 @@ export default function ProductCard({ product }: Props) {
       </Link>
 
       <div className="flex flex-col gap-2">
-        <p className="text-base font-bold text-primary self-end">{` ${formatNumber(Number(product.variants?.[0]?.calculated_price?.calculated_amount))} تومان`}</p>
+        <p className="text-base font-bold text-primary self-end">{` ${formatNumber(Number(product.variants?.[0]?.calculated_price?.calculated_amount ?? 0 ))} تومان`}</p>
         <ProductCardButton product={product}/>
       </div>
     </Card>

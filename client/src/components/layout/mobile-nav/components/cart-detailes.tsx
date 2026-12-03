@@ -5,7 +5,7 @@ import { formatNumber } from "@/lib/utils/format-number";
 import Link from "next/link";
 
 export default function CartDetailes() {
-  const [optimsticCart, setOptimisticCart] = useCartContext()
+  const [optimsticCart] = useCartContext()
 
   return (
     <div className="flex justify-between">
@@ -20,12 +20,12 @@ export default function CartDetailes() {
         <p>
           جمع{" "}
           {formatNumber(
-            Number(optimsticCart?.items?.reduce((sum, item) => sum + item.quantity, 0)),
+            Number(optimsticCart?.items?.reduce((sum, item) => sum + item.quantity, 0) ?? 0),
           )}{" "}
           کالا
         </p>
         <p className="text-primary font-bold text-base">
-          {formatNumber(Number(optimsticCart?.total))} تومان
+          {formatNumber(Number(optimsticCart?.total ?? 0))} تومان
         </p>
       </div>
     </div>

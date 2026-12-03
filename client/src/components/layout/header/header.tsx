@@ -70,7 +70,7 @@ export default function Header() {
 
       {!menuIsOpen && <SearchBar/> }
 
-      <nav className="flex  items-center gap-7 xl:gap-12">
+      <nav className="flex items-center gap-7 xl:gap-8">
         <HeaderProfileLink />
         <div className="relative hidden md:inline">
           <Link href="/cart">

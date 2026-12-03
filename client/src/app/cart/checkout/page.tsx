@@ -25,30 +25,32 @@ export default function Checkout() {
   return (
     <ContentPadding>
       {optimisticCart?.items ? (
-        <ProductList cartItems={items} />
+        <>
+          <ProductList cartItems={items} />
+          {customer && <CustomerInformation customer={customer} />}
+          <TextSection title="فاکتور">
+            <div className="flex flex-col gap-1">
+              <div className="flex justify-between">
+                <p>قیمت کالاها {`\(${GetCartItemsCount(optimisticCart)}\)`}:</p>
+                <p>{formatNumber(Number(optimisticCart?.total ?? 0))} تومان</p>
+              </div>
+              <div className="flex justify-between">
+                <p>هزینه ارسال:</p>
+                <p>۱۵۰۰۰۰ تومان</p>
+              </div>
+              <div className="flex justify-between">
+                <p>جمع کل:</p>
+                <p>{formatNumber(Number(optimisticCart?.total ?? 0))} تومان</p>
+              </div>
+            </div>
+          </TextSection>
+          <Card className="px-4 opacity-0 md:opacity-100">
+            <CheckoutDetails />
+          </Card>
+        </>
       ) : (
         <p>کالایی در سبد خرید شما نیست.</p>
       )}
-      {customer && <CustomerInformation customer={customer} />}
-      <TextSection title="فاکتور">
-        <div className="flex flex-col gap-1">
-          <div className="flex justify-between">
-            <p>قیمت کالاها {`\(${GetCartItemsCount(optimisticCart)}\)`}:</p>
-            <p>{formatNumber(Number(optimisticCart?.total))} تومان</p>
-          </div>
-          <div className="flex justify-between">
-            <p>هزینه ارسال:</p>
-            <p>۱۵۰۰۰۰ تومان</p>
-          </div>
-          <div className="flex justify-between">
-            <p>جمع کل:</p>
-            <p>{formatNumber(Number(optimisticCart?.total))} تومان</p>
-          </div>
-        </div>
-      </TextSection>
-      <Card className="px-4 opacity-0 md:opacity-100">
-        <CheckoutDetails />
-      </Card>
     </ContentPadding>
   );
 }
